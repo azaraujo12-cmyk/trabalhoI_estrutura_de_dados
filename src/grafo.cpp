@@ -830,3 +830,73 @@ pair<double, double> Grafo::testarTempoDijkstra(
 
     return {tempoVetor, tempoHeap};
 }
+
+
+
+// Verifica se o grafo e 2-colorivel usando BFS.
+bool Grafo::ehDoisColorivel() {
+
+    // Verifica se o grafo possui vertices.
+    if (numeroVertices <= 0) {
+        return false;
+    }
+
+    // Garante que a lista de adjacencia esteja criada.
+    if (listaAdjacencia.empty()) {
+        criarListaAdjacencia();
+    }
+
+    // Cada posicao representa a cor de um vertice.
+    // -1 significa que o vertice ainda nao foi colorido.
+    vector<int> cor(numeroVertices, -1);
+
+    // Fila utilizada pela busca em largura.
+    queue<int> fila;
+
+    // Percorre todos os vertices do grafo.
+    for (int i = 1; i <= numeroVertices; i++) {
+
+        // Se o vertice ainda nao foi visitado.
+        if (cor[i - 1] == -1) {
+
+            // Atribui a primeira cor.
+            cor[i - 1] = 0;
+
+            fila.push(i);
+
+            // Executa a BFS.
+            while (!fila.empty()) {
+
+                int atual = fila.front();
+                fila.pop();
+
+                // Percorre os vizinhos do vertice atual.
+                for (const auto& vizinho :
+                     listaAdjacencia[atual - 1]) {
+
+                    int proximo = vizinho.first;
+
+                    // Se o vizinho ainda nao possui cor.
+                    if (cor[proximo - 1] == -1) {
+
+                        // Atribui a cor oposta.
+                        cor[proximo - 1] =
+                            1 - cor[atual - 1];
+
+                        fila.push(proximo);
+                    }
+
+                    // Se dois vizinhos possuem a mesma cor.
+                    else if (cor[proximo - 1] ==
+                             cor[atual - 1]) {
+
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+
+    // Se nao houve conflito, o grafo e 2-colorivel.
+    return true;
+}

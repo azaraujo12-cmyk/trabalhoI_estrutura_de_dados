@@ -48,9 +48,9 @@ double tempoLista = grafo.testarTempoBFS(2, 100);
 cout << "Tempo medio da BFS usando lista: "
      << tempoLista << " ms" << endl;
 
-double tempoMatriz = grafo.testarTempoBFS(1, 100);
-cout << "Tempo medio da BFS usando matriz: "
-     << tempoMatriz << " ms" << endl;
+//double tempoMatriz = grafo.testarTempoBFS(1, 100);
+//cout << "Tempo medio da BFS usando matriz: "
+    // << tempoMatriz << " ms" << endl;
 
  // Calcula as estatisticas e salva em um arquivo.
     grafo.gerarEstatisticas("dados/estatisticas.txt");
@@ -87,7 +87,8 @@ if (distancia >= 0) {
 }
 
 // Executa o Dijkstra usando vetor
-    int verticeDijkstra;
+
+    /* int verticeDijkstra;
 
     cout << "\nDigite o vertice inicial do Dijkstra: ";
     cin >> verticeDijkstra;
@@ -96,20 +97,23 @@ if (distancia >= 0) {
         verticeDijkstra,
         opcao,
         "dados/resultado_dijkstra_vetor.txt"
-    );
+    );*/
 
     // Executa o Dijkstra usando heap
+    int verticeDijkstra = 2722;
+    cout << "\nExecutando Dijkstra com heap..." << endl;
+    
 grafo.dijkstraHeap(
     verticeDijkstra,
     opcao,
     "dados/resultado_dijkstra_heap.txt"
 );
-
+/*
 // Comparacao de desempenho do Dijkstra
 cout << "\nIniciando comparacao de desempenho..." << endl;
 
 pair<double, double> tempos =
-    grafo.testarTempoDijkstra(opcao, 100);
+    grafo.testarTempoDijkstra(opcao, 30);
 
 cout << "\nResultados da comparacao:" << endl;
 
@@ -119,5 +123,5 @@ cout << "Tempo medio usando vetor: "
 cout << "Tempo medio usando heap: "
      << tempos.second << " ms" << endl;
 
-    return 0;
+    return 0;*/
 }

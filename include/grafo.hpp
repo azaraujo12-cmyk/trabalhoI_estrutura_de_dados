@@ -78,6 +78,9 @@ void dijkstraHeap(
     int representacao,
     int repeticoes
 );
+
+// Verifica se o grafo e 2-colorivel.
+bool ehDoisColorivel();
    
 };
 
