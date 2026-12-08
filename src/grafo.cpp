@@ -8,6 +8,7 @@
 #include <cmath>
 #include <functional>
 #include <random>
+#include <unordered_set>
 
 Grafo::Grafo(){
     numeroVertices = 0;
@@ -902,6 +903,7 @@ bool Grafo::ehDoisColorivel() {
 }
 
 
+
 // Encontra a menor cor disponivel para um vertice.
 int Grafo::menorCorDisponivel(
     int vertice,
@@ -923,26 +925,24 @@ int Grafo::menorCorDisponivel(
         criarListaAdjacencia();
     }
 
-    // Marca as cores utilizadas pelos vizinhos.
-    vector<bool> coresUsadas(numeroVertices + 2, false);
+    // Armazena somente as cores utilizadas pelos vizinhos.
+    unordered_set<int> coresUsadas;
 
     // Percorre os vizinhos do vertice.
     for (const auto& vizinho : listaAdjacencia[vertice - 1]) {
 
         int corVizinho = coloracao[vizinho.first - 1];
 
-        // Considera apenas cores positivas.
-        if (corVizinho > 0 &&
-            corVizinho < static_cast<int>(coresUsadas.size())) {
-
-            coresUsadas[corVizinho] = true;
+        // Guarda apenas cores positivas.
+        if (corVizinho > 0) {
+            coresUsadas.insert(corVizinho);
         }
     }
 
     // Procura a menor cor positiva que nao esta ocupada.
     int cor = 1;
 
-    while (coresUsadas[cor]) {
+    while (coresUsadas.count(cor) > 0) {
         cor++;
     }
 
