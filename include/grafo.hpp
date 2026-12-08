@@ -81,6 +81,12 @@ void dijkstraHeap(
 
 // Verifica se o grafo e 2-colorivel.
 bool ehDoisColorivel();
+
+// Encontra a menor cor disponivel para um vertice.
+int menorCorDisponivel(
+    int vertice,
+    const vector<int>& coloracao
+);
    
 };
 

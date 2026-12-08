@@ -900,3 +900,51 @@ bool Grafo::ehDoisColorivel() {
     // Se nao houve conflito, o grafo e 2-colorivel.
     return true;
 }
+
+
+// Encontra a menor cor disponivel para um vertice.
+int Grafo::menorCorDisponivel(
+    int vertice,
+    const vector<int>& coloracao
+) {
+
+    // Verifica se o vertice informado e valido.
+    if (vertice < 1 || vertice > numeroVertices) {
+        return -1;
+    }
+
+    // Verifica se a coloracao possui tamanho correto.
+    if (coloracao.size() != static_cast<size_t>(numeroVertices)) {
+        return -1;
+    }
+
+    // Garante que a lista de adjacencia esteja criada.
+    if (listaAdjacencia.empty()) {
+        criarListaAdjacencia();
+    }
+
+    // Marca as cores utilizadas pelos vizinhos.
+    vector<bool> coresUsadas(numeroVertices + 2, false);
+
+    // Percorre os vizinhos do vertice.
+    for (const auto& vizinho : listaAdjacencia[vertice - 1]) {
+
+        int corVizinho = coloracao[vizinho.first - 1];
+
+        // Considera apenas cores positivas.
+        if (corVizinho > 0 &&
+            corVizinho < static_cast<int>(coresUsadas.size())) {
+
+            coresUsadas[corVizinho] = true;
+        }
+    }
+
+    // Procura a menor cor positiva que nao esta ocupada.
+    int cor = 1;
+
+    while (coresUsadas[cor]) {
+        cor++;
+    }
+
+    return cor;
+}
