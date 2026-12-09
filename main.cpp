@@ -37,6 +37,72 @@ int main() {
         return 1;
     }
 
+
+    // Menu com as funcionalidades da Avaliacao III.
+    int opcaoAvaliacao3;
+
+    cout << "\nFuncionalidades da Avaliacao III:\n";
+    cout << "1 - Verificar se o grafo e 2-colorivel\n";
+    cout << "2 - Encontrar a menor cor disponivel para um vertice\n";
+    cout << "3 - Continuar com as funcionalidades anteriores\n";
+    cout << "Opcao: ";
+    cin >> opcaoAvaliacao3;
+
+    if (opcaoAvaliacao3 == 1) {
+
+        if (grafo.ehDoisColorivel()) {
+            cout << "\nO grafo e 2-colorivel." << endl;
+        } else {
+            cout << "\nO grafo nao e 2-colorivel." << endl;
+        }
+
+    }
+   
+else if (opcaoAvaliacao3 == 2) {
+
+    int vertice;
+    int quantidade;
+    vector<int> coloracao(grafo.getNumeroVertices(), 0);
+
+    cout << "\nDigite o vertice que deseja colorir: ";
+    cin >> vertice;
+
+    cout << "Quantos vertices ja possuem cor? ";
+    cin >> quantidade;
+
+    for (int i = 0; i < quantidade; i++) {
+
+        int v;
+        int cor;
+
+        cout << "Digite o vertice e sua cor: ";
+        cin >> v >> cor;
+
+        if (v >= 1 && v <= grafo.getNumeroVertices() && cor > 0) {
+            coloracao[v - 1] = cor;
+        } else {
+            cout << "Vertice ou cor invalida." << endl;
+            return 1;
+        }
+    }
+
+    int cor = grafo.menorCorDisponivel(
+        vertice,
+        coloracao
+    );
+
+    if (cor == -1) {
+        cout << "Vertice invalido ou coloracao incorreta." << endl;
+    } else {
+        cout << "Menor cor disponivel: " << cor << endl;
+    }
+}
+
+    else if (opcaoAvaliacao3 != 3) {
+        cout << "Opcao invalida." << endl;
+        return 1;
+    }
+
     cin.ignore();
 cout << "\nGrafo carregado. Consulte a memoria no Gerenciador de Tarefas.";
 cout << "\nPressione ENTER para continuar...";
